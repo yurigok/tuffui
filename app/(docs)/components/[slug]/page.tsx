@@ -16,7 +16,7 @@ import {
 } from "@/lib/catalog";
 import { componentDocs } from "@/lib/docs";
 import { absoluteUrl, componentTitle, JsonLd, pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { registryItem, siteConfig } from "@/lib/site";
 
 // Only the catalog's slugs exist; anything else is a 404 in the static export.
 export const dynamicParams = false;
@@ -127,7 +127,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
                   : "Copies the component into components/ui and installs its dependencies and theme tokens."
               }
             >
-              <InstallBlock url={`${siteConfig.url}/r/${slug}.json`} />
+              <InstallBlock item={registryItem(slug)} />
             </DocsSection>
             <DocsSection
               id="usage"

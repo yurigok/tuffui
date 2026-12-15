@@ -28,7 +28,7 @@ agent data, and full screens built from them. They are distributed as a shadcn
 registry, so installing one copies its source into your project:
 
 ```bash
-npx shadcn@latest add https://tuffui.com/r/tool-approval-queue.json
+npx shadcn@latest add @tuffui/tool-approval-queue
 ```
 
 No Pro tier, no signup, nothing locked.

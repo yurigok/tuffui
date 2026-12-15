@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CodeBlock } from "@/components/docs/code-block";
 import { DocsPage, DocsSection } from "@/components/site/docs-page";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { registryItem, registryNamespace, registryUrl, siteConfig } from "@/lib/site";
 import { tokensCss } from "@/lib/theme-tokens";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -26,7 +26,7 @@ const toc = [
   { id: "motion", title: "Motion" },
 ];
 
-const r = (name: string) => `${siteConfig.url}/r/${name}.json`;
+const r = registryItem;
 
 const utils = `import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -61,12 +61,25 @@ export default async function InstallationPage() {
       <DocsSection
         id="add"
         title="Add a component"
-        description="Each component pulls in its npm dependencies, the cn helper and the theme tokens."
+        description={
+          <>
+            {siteConfig.name} is in the shadcn registry directory, so{" "}
+            <code className="font-mono">{registryNamespace}</code> works with no setup.
+            Each component pulls in its npm dependencies, the cn helper and the theme
+            tokens.
+          </>
+        }
       >
-        <CodeBlock
-          lang="bash"
-          code={`pnpm dlx shadcn@latest add ${r("tool-approval-queue")}`}
-        />
+        <div className="flex flex-col gap-4">
+          <CodeBlock
+            lang="bash"
+            code={`pnpm dlx shadcn@latest add ${r("tool-approval-queue")}`}
+          />
+          <CodeBlock
+            lang="bash"
+            code={`# The full URL works with any shadcn version.\npnpm dlx shadcn@latest add ${registryUrl("tool-approval-queue")}`}
+          />
+        </div>
       </DocsSection>
       <DocsSection
         id="tokens"

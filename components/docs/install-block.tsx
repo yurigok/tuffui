@@ -10,7 +10,7 @@ const managers = {
   bun: "bunx --bun shadcn@latest add",
 } as const;
 
-export function InstallBlock({ url }: { url: string }) {
+export function InstallBlock({ item }: { item: string }) {
   return (
     <Tabs.Root defaultValue="pnpm" className="rounded-[1.375rem] bg-surface p-1.5">
       <Tabs.List
@@ -28,7 +28,7 @@ export function InstallBlock({ url }: { url: string }) {
         ))}
       </Tabs.List>
       {Object.entries(managers).map(([name, command]) => {
-        const full = `${command} ${url}`;
+        const full = `${command} ${item}`;
         return (
           <Tabs.Content
             key={name}
@@ -36,7 +36,7 @@ export function InstallBlock({ url }: { url: string }) {
             className="flex items-center gap-2 rounded-2xl bg-surface-inset py-1.5 pr-1.5 pl-4"
           >
             <code className="flex-1 overflow-x-auto py-1.5 font-mono text-[0.8125rem] whitespace-nowrap">
-              <span className="text-muted-foreground">{command}</span> {url}
+              <span className="text-muted-foreground">{command}</span> {item}
             </code>
             <CopyButton value={full} />
           </Tabs.Content>

@@ -2,25 +2,25 @@ import type { Metadata } from "next";
 import { CodeBlock } from "@/components/docs/code-block";
 import { DocsPage, DocsSection } from "@/components/site/docs-page";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { registryItem, registryNamespace, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "MCP",
-  description: `Use ${siteConfig.name} from Claude Code, Cursor, VS Code or Codex: add the @tuffui registry and the shadcn MCP server, then ask your agent to find and install components.`,
+  description: `Use ${siteConfig.name} from Claude Code, Cursor, VS Code or Codex: connect the shadcn MCP server and ask your agent to find and install @tuffui components.`,
   path: "/docs/mcp",
 });
 
 const toc = [
-  { id: "registry", title: "Add the registry" },
   { id: "server", title: "Connect the MCP server" },
   { id: "prompts", title: "Ask your agent" },
   { id: "cli", title: "Without MCP" },
+  { id: "registry", title: "Pin the registry" },
   { id: "llms", title: "llms.txt" },
 ];
 
 const registriesConfig = `{
   "registries": {
-    "@tuffui": "${siteConfig.url}/r/{name}.json"
+    "${registryNamespace}": "${siteConfig.url}/r/{name}.json"
   }
 }`;
 
@@ -34,7 +34,7 @@ const clients = [
 const prompts = [
   "Show me the components in the tuffui registry",
   "Find a tuffui component for approving tool calls and add it",
-  "Build a webhook dashboard with @tuffui/delivery-heatmap and @tuffui/message-log",
+  `Build a webhook dashboard with ${registryItem("delivery-heatmap")} and ${registryItem("message-log")}`,
 ];
 
 const code = (text: string) => <code className="font-mono">{text}</code>;
@@ -44,23 +44,10 @@ export default function McpPage() {
     <DocsPage
       eyebrow="Getting started"
       title="MCP"
-      description="Let your coding agent browse, search and install components. The shadcn MCP server reads the TUFFUI registry, so Claude Code, Cursor, VS Code and Codex can find the right component and add it for you."
+      description="Let your coding agent browse, search and install components. TUFFUI is in the shadcn registry directory, so the shadcn MCP server finds it with no setup: Claude Code, Cursor, VS Code and Codex can pick the right component and add it for you."
       toc={toc}
       prev={{ href: "/docs/installation", name: "Installation" }}
     >
-      <DocsSection
-        id="registry"
-        title="Add the registry"
-        description={
-          <>
-            In your project&apos;s {code("components.json")}, register the{" "}
-            {code("@tuffui")} namespace. Run {code("shadcn init")} first if you don&apos;t
-            have the file yet.
-          </>
-        }
-      >
-        <CodeBlock lang="json" title="components.json" code={registriesConfig} />
-      </DocsSection>
       <DocsSection
         id="server"
         title="Connect the MCP server"
@@ -96,15 +83,31 @@ export default function McpPage() {
       <DocsSection
         id="cli"
         title="Without MCP"
-        description="With the namespace in place, the shadcn CLI takes short names too."
+        description="The shadcn CLI takes the same short names."
       >
         <div className="flex flex-col gap-4">
-          <CodeBlock lang="bash" code="pnpm dlx shadcn@latest search @tuffui -q chart" />
           <CodeBlock
             lang="bash"
-            code="pnpm dlx shadcn@latest add @tuffui/delivery-heatmap"
+            code={`pnpm dlx shadcn@latest search ${registryNamespace} -q chart`}
+          />
+          <CodeBlock
+            lang="bash"
+            code={`pnpm dlx shadcn@latest add ${registryItem("delivery-heatmap")}`}
           />
         </div>
+      </DocsSection>
+      <DocsSection
+        id="registry"
+        title="Pin the registry"
+        description={
+          <>
+            Optional. To make the namespace explicit — or if an older shadcn CLI
+            can&apos;t find {code(registryNamespace)} — add it to your{" "}
+            {code("components.json")}.
+          </>
+        }
+      >
+        <CodeBlock lang="json" title="components.json" code={registriesConfig} />
       </DocsSection>
       <DocsSection
         id="llms"

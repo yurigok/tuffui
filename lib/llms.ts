@@ -1,11 +1,9 @@
 import { catalog, getCategory, type CatalogEntry } from "@/lib/catalog";
 import { componentDocs } from "@/lib/docs";
-import { siteConfig } from "@/lib/site";
-
-export const installUrl = (slug: string) => `${siteConfig.url}/r/${slug}.json`;
+import { registryItem, registryNamespace, registryUrl, siteConfig } from "@/lib/site";
 
 export const installCommand = (slug: string) =>
-  `npx shadcn@latest add ${installUrl(slug)}`;
+  `npx shadcn@latest add ${registryItem(slug)}`;
 
 export function header() {
   return [
@@ -14,6 +12,8 @@ export function header() {
     `> ${siteConfig.description}`,
     "",
     "Components are React 19 + Tailwind CSS v4 + motion, distributed as a shadcn registry. Installing copies the source into components/ui and adds theme tokens (surface, surface-raised, border-strong, brand, positive, negative, warning) on top of the standard shadcn tokens.",
+    "",
+    `${registryNamespace} is in the shadcn registry directory, so \`npx shadcn@latest add ${registryItem("<name>")}\` needs no setup. If an older or pinned shadcn CLI can't resolve it, use the full URL, which works with any version: \`npx shadcn@latest add ${registryUrl("<name>")}\`.`,
     "",
   ];
 }
